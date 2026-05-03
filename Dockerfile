@@ -45,7 +45,7 @@ RUN wget -nv https://github.com/goreleaser/goreleaser/releases/download/v${GOREL
 
 # Install golangci-lint
 # https://github.com/golangci/golangci-lint/releases/download/v2.12.1/golangci-lint-2.12.1-linux-386.deb
-RUN wget -O- -nv https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sudo sh -s v${GOLANGCILINT_VERSION} \
+RUN wget -O- -nv https://raw.githubusercontent.com/golangci/golangci-lint/v${GOLANGCILINT_VERSION}/install.sh | sudo sh -s -- -b /usr/local/bin v${GOLANGCILINT_VERSION} \
     && rm -f install.sh
 
 WORKDIR /home/dev
